@@ -1,3 +1,4 @@
+import { updateDisplay } from "./modules/dom.js";
 import { getWeather } from "./modules/getWeather.js";
 import { processWeatherData } from "./modules/processWeatherData.js";
 import "./styles.css";
@@ -21,7 +22,7 @@ async function searchWeather(location) {
     const weather = await getWeather(location);
     const processedWeather = processWeatherData(weather);
 
-    console.log(processedWeather);
+    updateDisplay(processedWeather);
   } catch (error) {
     console.error(error);
   }
