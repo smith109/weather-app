@@ -1,3 +1,5 @@
+const formatTemperature = (temperature) => `${Math.round(temperature)}°`;
+
 export function updateDisplay(weather) {
   const { current } = weather;
 
@@ -7,7 +9,7 @@ export function updateDisplay(weather) {
   const feelsLike = document.querySelector(".feels-like");
 
   locationName.textContent = weather.location;
-  temperature.textContent = current.temperature + "°";
+  temperature.textContent = formatTemperature(current.temperature);
   conditions.textContent = current.conditions;
-  feelsLike.textContent = current.feelsLike + "°";
+  feelsLike.textContent = formatTemperature(current.feelsLike);
 }
